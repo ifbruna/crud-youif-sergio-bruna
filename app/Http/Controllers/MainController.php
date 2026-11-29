@@ -29,7 +29,7 @@ class MainController extends Controller
     public function activityLogs()
     {
         $activities = $this->activitiesByStudents();
-        return view('admin-logs', ['activities' => $activities]);
+        return view('logs', ['activities' => $activities]);
     }
 
     public function activitiesByStudents() {
@@ -47,9 +47,9 @@ class MainController extends Controller
 
     public function downloadLogs() {
         $activities = $this->activitiesByStudents();
-        $pdf = Pdf::loadView("logs-template", ["activities" => $activities])->setPaper("a4", "portrait");
+        $pdf = Pdf::loadView("templates.logs", ["activities" => $activities])->setPaper("a4", "portrait");
 
-        return $pdf->download("relatorio.pdf");
+        return $pdf->download("logs_".now()->format("His_d-m-Y").".pdf");
     }
 
     public function viewPdf(){
@@ -70,10 +70,6 @@ class MainController extends Controller
             'medias'   => $medias,
             'subjects' => $subjects,
         ]);
-    }
-
-    function perfilUsuario() {
-        return view("perfil-usuario");
     }
 
 }

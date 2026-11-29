@@ -17,7 +17,11 @@ Route::middleware([CheckIsLogged::class])->group(function () {
     Route::controller(MainController::class)->group(function () {
         Route::get('/','index')->name('home_page');
         Route::get('/user/history', 'history')->name('history');
-        Route::get('/user/profile', 'perfilUsuario')->name('perfil_usuario'); 
+    });
+
+    Route::controller(UserController::class)->group(function (){
+        Route::get('/user/profile', 'profile')->name('profile'); 
+        Route::post('/user/profile_submit', 'profileSubmit')->name('profile_submit');  
     });
 
     Route::controller(MediaController::class)->group(function (){

@@ -88,14 +88,11 @@ class AuthController extends Controller
             'text_password.min' => 'A senha deve ter no mínimo :min caracteres.',
         ]);
 
-        
-
         $user = new User();
         $user->email = $request->text_email;
         $user->name = $request->text_name;
         $user->password = bcrypt($request->text_password);
         $user->permission = 'user';
-        $user->image = asset('assets/images/unknownuser.jpg');
         $user->save();
 
         session([

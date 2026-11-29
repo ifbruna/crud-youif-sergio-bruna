@@ -4,7 +4,7 @@
 
 @section('form-content')
 
-    <form action="{{ isset($editUser) ? route('admin_edit_user_submit', Operations::encryptId($editUser->id)) : route('create_submit') }}" method="POST" novalidate autocomplete="off">
+    <form action="{{ isset($editUser) ? (route('admin_edit_user_submit', Operations::encryptId($editUser->id))) : route('create_submit') }}" method="POST" novalidate autocomplete="off">
         @csrf
 
         <h5 class="mb-4 text-center">

@@ -7,6 +7,7 @@
         <span class="input-group-text text-danger">
             <i class="fa-solid fa-book"></i>
         </span>
+
         <select name="subject_id" id="subject_id" class="form-select">
             <option value="">Nenhuma</option>
             @foreach ($subjects as $subject)
@@ -16,6 +17,7 @@
                 </option>
             @endforeach
         </select>
+        
     </div>
     @error('subject_id')
         <div class="text-danger">{{ $message }}</div>

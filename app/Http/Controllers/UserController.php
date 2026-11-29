@@ -64,6 +64,14 @@ class UserController extends Controller
         return redirect()->route('admin_dashboard')->with('success', 'Usuário atualizado.');
     }
 
+    function profile() {
+        return view("perfil-usuario");
+    }
+
+    public function profileSubmit() {
+        return "Hi";
+    }
+
     public function updateSession() {
         
     }

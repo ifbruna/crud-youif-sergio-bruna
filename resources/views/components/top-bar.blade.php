@@ -51,6 +51,14 @@
         </button>
 
         <ul class="dropdown-menu">
+
+            <li>
+                <a class="dropdown-item" href="{{ route('profile') }}">
+                    Perfil&nbsp;
+                    <i class="fa-solid fa-circle-user"></i>
+                </a>
+            </li>
+            
             <li>
                 <a class="dropdown-item" href="{{ route('logout') }}">
                     Logout&nbsp;
@@ -79,21 +87,18 @@
                     </a>
                 </li>
             @endif
-
-            <li>
-                <a class="dropdown-item" href="{{ route('perfil_usuario') }}">
-                    Perfil&nbsp;
-                    <i class="fa-solid fa-circle-user"></i>
-                </a>
-            </li>
             
         </ul>
     </div>
 
-    <a href="{{ route('perfil_usuario') }}" class="ps-5">
+    <a href="{{ route('profile') }}" class="ps-5" style="width: 12.5vw;">
 
-        <img src="{{ asset( User::getProfileImage(session()->get("user.image"))) }}" alt="" height="65vh" class="rounded-circle">
-        <p class="text-center pt-1 m-0">{{ session()->get("user.name")}}</p>
+        <div class="container-fluid">
+
+            <img src="{{ asset(User::getProfileImage(session()->get("user.image"))) }}" alt="" class="rounded-circle img-thumbnail">
+            <p class="text-center pt-1 m-0">{{session()->get("user.name")}}</p>
+
+        </div>
 
     </a>
 
