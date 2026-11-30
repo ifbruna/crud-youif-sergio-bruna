@@ -71,9 +71,9 @@
             </div>
         </div>
 
-        {{-- só aparece quando a permissão escolhida é admin (professor) --}}
-        <div id="subject_box" class="{{ $editUser->permission === 'admin' ? '' : 'd-none' }}">
-            <x-subject-select :subjects="$subjects" :selected="$editUser->subject?->id" />
+        {{-- só aparece quando a permissão escolhida é admin (professor); a regra de esconder está no <style> do fim do arquivo --}}
+        <div id="subject_box">
+            <x-subject-select :subjects="$subjects" :selected="$editUser->subjects->pluck('id')->all()" />
         </div>
         @endisset
 
@@ -99,17 +99,12 @@
     @endif
 
     @isset($editUser)
-        <script>
-            const permission = document.getElementById('text_permission');
-            const subjectBox = document.getElementById('subject_box');
-
-            function toggleSubjectBox() {
-                subjectBox.classList.toggle('d-none', permission.value !== 'admin');
+        <style>
+            /* sem JavaScript: esconde a caixa de matérias enquanto a permissão escolhida for "user" */
+            form:has(#text_permission option[value="user"]:checked) #subject_box {
+                display: none;
             }
-
-            permission.addEventListener('change', toggleSubjectBox);
-            toggleSubjectBox();
-        </script>
+        </style>
     @endisset
 
 @endsection

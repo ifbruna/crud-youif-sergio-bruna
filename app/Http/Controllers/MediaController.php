@@ -36,7 +36,9 @@ class MediaController extends Controller
     }
 
     public function newMedia() {
-        return view('cadastro-midia');
+        $subjects = User::find(session('user.id'))->subjects;
+
+        return view('cadastro-midia', ['subjects' => $subjects]);
     }
 
     public function likeMedia($id) {
@@ -67,6 +69,7 @@ class MediaController extends Controller
                 'media_description' => 'nullable',
                 'media_image' => 'required|max:2048',
                 'media_file' => 'required',
+                'subject_id' => 'required',
             ],
             [
                 'media_title.required' => "O título é obrigatório.",
@@ -75,16 +78,22 @@ class MediaController extends Controller
                 'media_image.required' => "O envio de uma imagem é obrigatório.",
                 'media_image.max' => "A imagem deve ser no máximo :max.",
 
-                'media_file.required' => "O envio de um arquivo é obrigatório."
+                'media_file.required' => "O envio de um arquivo é obrigatório.",
+
+                'subject_id.required' => "Escolha a matéria da mídia."
             ]
         );
 
-        $subject = User::find(session('user.id'))->subject;
+        // só pode postar em matéria que o professor leciona (tabela teach)
+        $subject = User::find(session('user.id'))
+                        ->subjects()
+                        ->where('subjects.id', $request->subject_id)
+                        ->first();
 
         if (!$subject) {
             return redirect()->back()
                 ->withInput()
-                ->withErrors(['noSubject' => 'Você ainda não possui uma matéria vinculada para postar mídias.']);
+                ->withErrors(['subject_id' => 'Escolha uma matéria que você leciona.']);
         }
 
         $media = new Media();

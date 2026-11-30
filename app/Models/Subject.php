@@ -17,7 +17,7 @@ class Subject extends Model
     public function users()
     {
         return $this
-            ->hasMany(User::class);
+            ->belongsToMany(User::class, 'teach');
     }
 
     public function medias()
@@ -31,13 +31,11 @@ class Subject extends Model
     static::deleting(function (Subject $subject) {
         if (! $subject->isForceDeleting()) {
             $subject->medias()->delete();
-            $subject->users->each->delete();
         }
     });
 
     static::restoring(function (Subject $subject) {
         $subject->medias()->onlyTrashed()->restore();
-        $subject->users()->onlyTrashed()->get()->each->restore();
     });
 }
 }
