@@ -36,7 +36,7 @@ class User extends Model
     }
 
     public static function getProfileImage(?String $image) : String {
-        return $image == null ? "assets/images/". User::$DEFAULT_USER_IMAGE : "storage/$image";
+        return ($image == null) ? ("assets/images/" . User::$DEFAULT_USER_IMAGE) : "storage/$image";
     }
     public function subjects()
     {

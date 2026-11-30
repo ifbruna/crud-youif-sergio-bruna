@@ -23,4 +23,16 @@ class Operations
         return Crypt::encrypt($value);
     }
 
+    public static function updateSession(User $user) {
+        session([
+            'user' => [
+                'id' => $user->id,
+                'email' => $user->email,
+                'permission' => $user->permission,
+                'name' => $user->name,
+                'image' => $user->image
+            ]
+        ]);
+    }
+
 }
