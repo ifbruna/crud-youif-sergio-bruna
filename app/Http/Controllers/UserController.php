@@ -45,7 +45,8 @@ class UserController extends Controller
             'text_email' => 'required|email|max:200',
             'text_name' => 'required|min:3|max:50',
             'text_password' => 'nullable|min:6',
-            'subject_id' => ['nullable', Rule::exists('subjects', 'id')->whereNull('deleted_at')],
+            'subject_ids'   => 'nullable|array',
+            'subject_ids.*' => [Rule::exists('subjects', 'id')->whereNull('deleted_at')],
         ]);
 
         $user             = User::withTrashed()->findOrFail(Operations::decryptId($id));
@@ -53,15 +54,16 @@ class UserController extends Controller
         $user->name       = $request->text_name;
         $user->permission = $request->text_permission ?? $user->permission;
 
-        $user->subject_id = ($user->permission === 'admin' && $request->filled('subject_id'))
-                                ? $request->subject_id
-                                : null;
-
         if ($request->filled('text_password')) {
             $user->password = bcrypt($request->text_password);
         }
 
         $user->save();
+
+        // só admin (professor) leciona: sincroniza as matérias marcadas (n:n, tabela teach)
+        $user->subjects()->sync(
+            $user->permission === 'admin' ? $request->input('subject_ids', []) : []
+        );
 
         return redirect()->route('admin_dashboard')->with('success', 'Usuário atualizado.');
     }
