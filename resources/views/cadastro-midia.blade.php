@@ -28,6 +28,32 @@
             @enderror
         </div>
 
+        @unless(isset($editMedia))
+        <div class="mb-3">
+            <label for="subject_id" class="form-label">Matéria</label>
+            <div class="input-group">
+                <span class="input-group-text text-danger">
+                    <i class="fa-solid fa-book"></i>
+                </span>
+                <select name="subject_id" id="subject_id" class="form-select">
+                    <option value="">Selecione...</option>
+                    @foreach ($subjects as $subject)
+                        <option value="{{ $subject->id }}"
+                            {{ (string) old('subject_id') === (string) $subject->id ? 'selected' : '' }}>
+                            {{ $subject->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            @if ($subjects->isEmpty())
+                <div class="text-danger">Você ainda não possui matéria vinculada. Vincule uma ao seu usuário no painel admin.</div>
+            @endif
+            @error('subject_id')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
+        </div>
+        @endunless
+
         <div class="mb-3">
             <label for="media_description" class="form-label">Descrição</label>
             <div class="input-group">
