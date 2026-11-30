@@ -21,7 +21,9 @@ Route::middleware([CheckIsLogged::class])->group(function () {
 
     Route::controller(UserController::class)->group(function (){
         Route::get('/user/profile', 'profile')->name('profile'); 
-        Route::post('/user/profile_submit', 'profileSubmit')->name('profile_submit');  
+        Route::post('/user/profile_submit', 'profileSubmit')->name('profile_submit');
+        Route::post('/user/profile_image_submit', 'profileImageSubmit')->name('profile_submit_image'); 
+        Route::post("/user/delete",'deleteAccount')->name("delete_account");
     });
 
     Route::controller(MediaController::class)->group(function (){

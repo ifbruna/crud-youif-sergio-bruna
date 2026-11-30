@@ -58,18 +58,18 @@
                     <i class="fa-solid fa-circle-user"></i>
                 </a>
             </li>
-            
-            <li>
-                <a class="dropdown-item" href="{{ route('logout') }}">
-                    Logout&nbsp;
-                    <i class="fa-solid fa-arrow-right-from-bracket ms-2"></i>
-                </a>
-            </li>
 
             <li>
                 <a class="dropdown-item" href="{{route('history')}}">
                     Histórico&nbsp;
                     <i class="fa-solid fa-clock-rotate-left ms-2"></i>
+                </a>
+            </li>
+            
+            <li>
+                <a class="dropdown-item" href="{{ route('logout') }}">
+                    Logout&nbsp;
+                    <i class="fa-solid fa-arrow-right-from-bracket ms-2"></i>
                 </a>
             </li>
 

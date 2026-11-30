@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Operations;
 use Illuminate\Http\Request;
 use App\Models\User;
 
@@ -45,15 +46,8 @@ class AuthController extends Controller
                         ->with('login_error','Email ou senha incorretos!');
             }
         }
-            session([
-            'user' => [
-                'id' => $user->id,
-                'email' => $user->email,
-                'permission' => $user->permission,
-                'name' => $user->name,
-                'image' => $user->image
-            ]
-        ]);
+
+        Operations::updateSession($user);
 
         // Registra o login do aluno no Spatie Activitylog.
         if ($user->permission === 'user') {
